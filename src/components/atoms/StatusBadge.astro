@@ -1,0 +1,16 @@
+---
+import { statusLabels, statusColors } from '@/data/apps'
+import type { App } from '@/data/apps'
+
+interface Props {
+  status: App['status']
+}
+
+const { status } = Astro.props
+const label = statusLabels[status]
+const colorClass = statusColors[status]
+---
+
+<span class:list={['inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium', colorClass]}>
+  {label}
+</span>

@@ -1,0 +1,59 @@
+---
+import Base from '@/layouts/Base.astro'
+import Button from '@/components/atoms/Button.astro'
+import { apps } from '@/data/apps'
+---
+
+<Base title="Documentation — Axiome" description="Documentation technique des applications Axiome.">
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="font-display text-4xl font-extrabold tracking-tight text-text sm:text-5xl">
+          Documentation
+        </h1>
+        <p class="mt-4 text-lg text-secondary max-w-2xl mx-auto">
+          La documentation complète de chaque application Axiome.
+        </p>
+      </div>
+
+      <div class="mt-12 rounded-xl border border-primary/20 bg-primary/5 p-8 text-center">
+        <p class="text-text font-medium">
+          La documentation est hébergée sur un site dédié.
+        </p>
+        <p class="mt-2 text-sm text-secondary">
+          Chaque application dispose de sa propre section avec guides d'installation,
+          tutoriels et références API.
+        </p>
+        <div class="mt-6">
+          <Button href="https://docs.axiome.dev" variant="primary">
+            Accéder à la documentation
+          </Button>
+        </div>
+      </div>
+
+      <!-- Quick links par app -->
+      <div class="mt-12">
+        <h2 class="font-display text-xl font-semibold text-text">Par application</h2>
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {apps.map((app) => (
+            <a
+              href={`https://docs.axiome.dev/${app.slug}`}
+              class="flex items-center gap-3 rounded-lg border border-secondary/20 p-4 hover:border-primary/40 transition-colors"
+            >
+              <span class="font-medium text-text">{app.name}</span>
+              <span class="text-xs text-secondary">→ docs.axiome.dev/{app.slug}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Contribuer à la doc -->
+      <div class="mt-12 text-center text-sm text-secondary">
+        <p>
+          La documentation est open source.
+          <a href="https://github.com/axiome-apps/docs" class="text-primary hover:underline">Contribuez sur GitHub</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

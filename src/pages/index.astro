@@ -1,0 +1,138 @@
+---
+import Base from '@/layouts/Base.astro'
+import Button from '@/components/atoms/Button.astro'
+import AppCard from '@/components/molecules/AppCard.astro'
+import AppIcon from '@/components/atoms/AppIcon.astro'
+import { apps } from '@/data/apps'
+
+const featuredApps = apps.filter((app) => app.status !== 'planned').slice(0, 4)
+
+const features = [
+  {
+    icon: 'cpu',
+    title: 'Local & Performant',
+    description: 'Vos données restent sur vos machines. Pas de SaaS, pas de cloud imposé.',
+  },
+  {
+    icon: 'github',
+    title: '100% Open Source',
+    description: 'Code source ouvert et modifiable. Contribuez ou adaptez à vos besoins.',
+  },
+  {
+    icon: 'smartphone',
+    title: 'Multiplateforme',
+    description: 'Windows, macOS et Linux. Utilisez nos outils sur tous vos appareils.',
+  },
+]
+---
+
+<Base>
+  <!-- Hero -->
+  <section class="py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="font-display text-4xl font-extrabold tracking-tight text-text sm:text-5xl lg:text-6xl">
+        La suite logicielle<br />pour votre <span class="text-primary">TPE</span>
+      </h1>
+      <p class="mt-6 max-w-2xl mx-auto text-lg text-secondary">
+        Des outils performants, open source et installables localement.
+        Développés pour simplifier votre quotidien.
+      </p>
+      <div class="mt-10 flex justify-center gap-4">
+        <Button href="/beta">Devenir beta-testeur</Button>
+        <Button href="/apps" variant="outline">Découvrir les apps</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-16 bg-background">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h2 class="text-sm text-text/60 font-semibold tracking-wide uppercase">
+          Pourquoi choisir Axiome
+        </h2>
+        <p class="mt-2 font-alt text-3xl font-light tracking-tight text-text sm:text-4xl">
+          Une approche moderne des logiciels métiers
+        </p>
+      </div>
+      <div class="mt-12">
+        <div class="bg-secondary/10 rounded-xl p-8">
+          <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((f) => (
+              <div class="text-center p-4">
+                <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-background text-primary mx-auto">
+                  <AppIcon name={f.icon} class="h-6 w-6" />
+                </div>
+                <h3 class="mt-4 font-display text-lg font-semibold text-text">{f.title}</h3>
+                <p class="mt-2 text-sm text-secondary">{f.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apps Preview -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h2 class="text-sm text-text/60 font-semibold tracking-wide uppercase">Nos applications</h2>
+        <p class="mt-2 font-alt text-3xl font-light tracking-tight text-text sm:text-4xl">
+          Une suite complète pour votre entreprise
+        </p>
+      </div>
+      <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {featuredApps.map((app) => (
+          <AppCard app={app} />
+        ))}
+      </div>
+      <div class="mt-8 text-center">
+        <Button href="/apps" variant="outline">Voir toutes les apps</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open Source CTA -->
+  <section class="py-16 bg-secondary/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-background rounded-xl border border-secondary/20 p-8 sm:p-12">
+        <div class="flex flex-col sm:flex-row items-start gap-6">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <AppIcon name="github" class="h-6 w-6" />
+          </div>
+          <div>
+            <h2 class="font-display text-2xl font-bold text-text">
+              Rejoignez la communauté open source
+            </h2>
+            <p class="mt-2 text-secondary">
+              Que vous soyez développeur frontend, backend, ou designer,
+              vos compétences sont les bienvenues pour construire les outils de demain.
+            </p>
+            <div class="mt-6">
+              <Button href="/contribute" variant="outline">Comment contribuer</Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beta CTA -->
+  <section class="py-16 bg-text">
+    <div class="max-w-2xl mx-auto text-center px-4">
+      <h2 class="font-display text-3xl font-extrabold sm:text-4xl">
+        <span class="block text-accent">Devenez beta-testeur</span>
+        <span class="block text-accent/70 mt-1">Soyez parmi les premiers à essayer</span>
+        <span class="text-primary mt-1 block">Axiome</span>
+      </h2>
+      <p class="mt-6 text-accent/60">
+        Recevez les versions en développement, testez les nouvelles fonctionnalités
+        et influencez le produit final.
+      </p>
+      <div class="mt-8">
+        <Button href="/beta" variant="primary" class="w-full sm:w-auto">Postuler maintenant</Button>
+      </div>
+    </div>
+  </section>
+</Base>

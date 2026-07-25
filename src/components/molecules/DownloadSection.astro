@@ -1,0 +1,40 @@
+---
+import DownloadButton from '@/components/atoms/DownloadButton.astro'
+import type { App } from '@/data/apps'
+
+interface Props {
+  downloads?: App['downloads']
+}
+
+const { downloads } = Astro.props
+const hasDownloads = downloads && Object.values(downloads).some(Boolean)
+---
+
+<div class="space-y-4">
+  <h3 class="font-display text-lg font-semibold text-text">Téléchargement</h3>
+  {hasDownloads ? (
+    <div class="flex flex-wrap gap-3">
+      {downloads?.macosArm && <DownloadButton os="macos-arm" href={downloads.macosArm} />}
+      {downloads?.macosIntel && <DownloadButton os="macos-intel" href={downloads.macosIntel} />}
+      {!downloads?.macosArm && !downloads?.macosIntel && <DownloadButton os="macos-arm" />}
+      {downloads?.windows ? (
+        <DownloadButton os="windows" href={downloads.windows} />
+      ) : (
+        <DownloadButton os="windows" />
+      )}
+      {downloads?.linux ? (
+        <DownloadButton os="linux" href={downloads.linux} />
+      ) : (
+        <DownloadButton os="linux" />
+      )}
+    </div>
+  ) : (
+    <p class="text-secondary">Pas encore de téléchargement disponible. Ce projet est en cours de développement.</p>
+  )}
+  {downloads?.homebrew && (
+    <div class="mt-4">
+      <p class="mb-2 text-sm text-secondary">Ou via Homebrew :</p>
+      <DownloadButton os="homebrew" href={downloads.homebrew} />
+    </div>
+  )}
+</div>

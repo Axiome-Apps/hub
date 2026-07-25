@@ -1,0 +1,50 @@
+---
+interface Props {
+  os: 'windows' | 'macos-arm' | 'macos-intel' | 'linux' | 'homebrew'
+  href?: string
+  label?: string
+}
+
+const { os, href, label: customLabel } = Astro.props
+
+const labels: Record<string, string> = {
+  windows: 'Windows',
+  'macos-arm': 'macOS (Apple Silicon)',
+  'macos-intel': 'macOS (Intel)',
+  linux: 'Linux',
+  homebrew: 'Homebrew',
+}
+
+const icons: Record<string, string> = {
+  windows: '⊞',
+  'macos-arm': '',
+  'macos-intel': '',
+  linux: '🐧',
+  homebrew: '🍺',
+}
+
+const displayLabel = customLabel ?? labels[os]
+const available = !!href
+const isHomebrew = os === 'homebrew'
+---
+
+{isHomebrew && href ? (
+  <div class="flex items-center gap-2 px-4 py-3 rounded-md bg-text/5 border border-secondary/20 font-mono text-sm text-text">
+    <span class="text-secondary">$</span>
+    <code>{href}</code>
+  </div>
+) : available ? (
+  <a
+    href={href}
+    class="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-primary text-background font-medium hover:bg-primary/80 transition-colors"
+    download
+  >
+    <span>{icons[os]}</span>
+    <span>Télécharger pour {displayLabel}</span>
+  </a>
+) : (
+  <span class="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-secondary/10 text-secondary border border-secondary/20 cursor-not-allowed">
+    <span>{icons[os]}</span>
+    <span>{displayLabel} — Bientôt disponible</span>
+  </span>
+)}

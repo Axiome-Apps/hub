@@ -1,0 +1,43 @@
+---
+import ThemeToggle from '@/components/islands/ThemeToggle.vue'
+import MobileMenu from '@/components/islands/MobileMenu.vue'
+import AppIcon from '@/components/atoms/AppIcon.astro'
+import Button from '@/components/atoms/Button.astro'
+
+const links = [
+  { href: '/apps', label: 'Apps' },
+  { href: '/docs', label: 'Docs' },
+  { href: '/contribute', label: 'Contribuer' },
+]
+---
+
+<nav class="bg-background sticky top-0 z-40 border-b border-secondary/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+      <div class="flex items-center">
+        <a href="/" class="flex items-center gap-2">
+          <AppIcon name="box" class="h-7 w-7 text-primary" />
+          <span class="text-xl font-display font-bold text-text">Axiome</span>
+        </a>
+      </div>
+
+      <div class="hidden sm:flex sm:items-center sm:gap-6">
+        {links.map((link) => (
+          <a href={link.href} class="text-text/80 text-sm font-medium hover:text-text transition-colors">
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <div class="hidden sm:flex sm:items-center sm:gap-3">
+        <ThemeToggle client:load />
+        <Button href="/beta" size="sm">Devenir beta-testeur</Button>
+      </div>
+
+      <div class="flex items-center gap-2 sm:hidden">
+        <ThemeToggle client:load />
+        <MobileMenu client:load />
+      </div>
+    </div>
+  </div>
+</nav>

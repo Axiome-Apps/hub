@@ -1,0 +1,31 @@
+---
+import StatusBadge from '@/components/atoms/StatusBadge.astro'
+import type { App } from '@/data/apps'
+import AppIcon from '@/components/atoms/AppIcon.astro'
+
+interface Props {
+  app: App
+}
+
+const { app } = Astro.props
+---
+
+<a href={`/apps/${app.slug}`} class="app-card block rounded-xl border border-secondary/20 bg-background p-6 hover:border-primary/40">
+  <div class="flex items-start justify-between">
+    <div class="flex items-center gap-3">
+      <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+        <AppIcon name={app.icon} class="h-5 w-5" />
+      </div>
+      <div>
+        <h3 class="font-display text-lg font-semibold text-text">{app.name}</h3>
+      </div>
+    </div>
+    <StatusBadge status={app.status} />
+  </div>
+  <p class="mt-3 text-sm text-secondary">{app.tagline}</p>
+  <div class="mt-4 flex flex-wrap gap-1.5">
+    {app.stack.slice(0, 3).map((tech) => (
+      <span class="inline-block rounded bg-text/5 px-2 py-0.5 text-xs text-text/70">{tech}</span>
+    ))}
+  </div>
+</a>

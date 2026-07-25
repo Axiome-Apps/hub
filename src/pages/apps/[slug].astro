@@ -1,0 +1,81 @@
+---
+import Base from '@/layouts/Base.astro'
+import StatusBadge from '@/components/atoms/StatusBadge.astro'
+import Button from '@/components/atoms/Button.astro'
+import AppIcon from '@/components/atoms/AppIcon.astro'
+import DownloadSection from '@/components/islands/DownloadSection.vue'
+import { apps, getAppBySlug } from '@/data/apps'
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro'
+
+export const getStaticPaths = (() => {
+  return apps.map((app) => ({
+    params: { slug: app.slug },
+    props: { app },
+  }))
+}) satisfies GetStaticPaths
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>
+
+const { app } = Astro.props as Props
+---
+
+<Base title={`${app.name} — Axiome`} description={app.tagline}>
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="flex items-start gap-4">
+        <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <AppIcon name={app.icon} class="h-7 w-7" />
+        </div>
+        <div>
+          <div class="flex items-center gap-3">
+            <h1 class="font-display text-3xl font-bold text-text sm:text-4xl">{app.name}</h1>
+            <StatusBadge status={app.status} />
+          </div>
+          <p class="mt-1 text-lg text-secondary">{app.tagline}</p>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="mt-10">
+        <h2 class="font-display text-xl font-semibold text-text">À propos</h2>
+        <p class="mt-3 text-text/80 leading-relaxed">{app.description}</p>
+      </div>
+
+      <!-- Stack -->
+      <div class="mt-10">
+        <h2 class="font-display text-xl font-semibold text-text">Stack technique</h2>
+        <div class="mt-3 flex flex-wrap gap-2">
+          {app.stack.map((tech) => (
+            <span class="inline-flex items-center rounded-md bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Downloads -->
+      <div class="mt-10">
+        <DownloadSection downloads={app.downloads} client:load />
+      </div>
+
+      <!-- Links -->
+      <div class="mt-10 flex flex-wrap gap-4">
+        <Button href={app.repoUrl} variant="outline">
+          <AppIcon name="github" class="h-4 w-4 mr-2" />
+          Voir sur GitHub
+        </Button>
+        {app.docsUrl && (
+          <Button href={app.docsUrl} variant="outline">Documentation</Button>
+        )}
+      </div>
+
+      <!-- Back -->
+      <div class="mt-12">
+        <a href="/apps" class="text-sm text-secondary hover:text-text transition-colors">
+          ← Retour aux applications
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

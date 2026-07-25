@@ -1,0 +1,96 @@
+---
+import Base from '@/layouts/Base.astro'
+import Button from '@/components/atoms/Button.astro'
+import AppIcon from '@/components/atoms/AppIcon.astro'
+import ContributeToggle from '@/components/islands/ContributeToggle.vue'
+import { apps } from '@/data/apps'
+---
+
+<Base title="Contribuer — Axiome" description="Rejoignez la communauté open source Axiome et participez au développement des outils pour TPE.">
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="font-display text-4xl font-extrabold tracking-tight text-text sm:text-5xl">
+          Contribuer à Axiome
+        </h1>
+        <p class="mt-4 text-lg text-secondary max-w-2xl mx-auto">
+          Le projet démarre et on cherche les premiers contributeurs.
+          Pas de fausse promesse : c'est le moment de construire les fondations ensemble.
+        </p>
+      </div>
+
+      <!-- Pourquoi contribuer -->
+      <div class="mt-16">
+        <h2 class="font-display text-2xl font-bold text-text">Pourquoi contribuer ?</h2>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div class="rounded-xl border border-secondary/20 p-6">
+            <h3 class="font-display font-semibold text-text">On en est au début</h3>
+            <p class="mt-2 text-sm text-secondary">
+              Pas de grosse structure, pas de process lourds. Si vous contribuez maintenant, vous façonnez le projet.
+            </p>
+          </div>
+          <div class="rounded-xl border border-secondary/20 p-6">
+            <h3 class="font-display font-semibold text-text">Impact direct</h3>
+            <p class="mt-2 text-sm text-secondary">
+              Chaque PR, chaque maquette, chaque retour a un effet immédiat. Pas de backlog de 200 tickets devant vous.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toggle Dev / Designer -->
+      <div class="mt-16">
+        <ContributeToggle client:load />
+      </div>
+
+      <!-- Repos (visible pour tous) -->
+      <div class="mt-16">
+        <h2 class="font-display text-2xl font-bold text-text">Nos repositories</h2>
+        <div class="mt-6 space-y-3">
+          {apps.map((app) => (
+            <a
+              href={app.repoUrl}
+              class="flex items-center justify-between rounded-lg border border-secondary/20 p-4 hover:border-primary/40 transition-colors"
+            >
+              <div class="flex items-center gap-3">
+                <AppIcon name={app.icon} class="h-5 w-5 text-primary" />
+                <div>
+                  <span class="font-medium text-text">{app.name}</span>
+                  <span class="ml-2 text-sm text-secondary">{app.tagline}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-secondary hidden sm:inline">{app.stack.slice(0, 2).join(' + ')}</span>
+                <AppIcon name="github" class="h-4 w-4 text-secondary" />
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Community CTAs -->
+      <div class="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <a
+          href="https://discord.gg/axiome"
+          class="flex items-center gap-4 rounded-xl border border-secondary/20 p-6 hover:border-primary/40 transition-colors"
+        >
+          <span class="text-2xl">💬</span>
+          <div>
+            <h3 class="font-display font-semibold text-text">Discord</h3>
+            <p class="text-sm text-secondary">Échangez avec la communauté</p>
+          </div>
+        </a>
+        <a
+          href="https://github.com/axiome-apps"
+          class="flex items-center gap-4 rounded-xl border border-secondary/20 p-6 hover:border-primary/40 transition-colors"
+        >
+          <AppIcon name="github" class="h-7 w-7 text-text" />
+          <div>
+            <h3 class="font-display font-semibold text-text">GitHub</h3>
+            <p class="text-sm text-secondary">Voir l'organisation</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

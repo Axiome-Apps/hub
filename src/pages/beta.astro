@@ -1,0 +1,146 @@
+---
+export const prerender = false
+
+import Base from '@/layouts/Base.astro'
+import Button from '@/components/atoms/Button.astro'
+import { apps } from '@/data/apps'
+import { saveBetaSignup } from '@/lib/beta-store'
+
+let success = false
+let error = ''
+
+if (Astro.request.method === 'POST') {
+  try {
+    const formData = await Astro.request.formData()
+    const name = formData.get('name')?.toString().trim()
+    const email = formData.get('email')?.toString().trim()
+    const selectedApps = formData.getAll('apps').map((a) => a.toString())
+    const message = formData.get('message')?.toString().trim() || undefined
+
+    if (!name || !email) {
+      error = 'Le nom et l\'email sont requis.'
+    } else {
+      saveBetaSignup({ name, email, apps: selectedApps, message })
+      success = true
+    }
+  } catch (e) {
+    error = 'Une erreur est survenue. Réessayez plus tard.'
+  }
+}
+---
+
+<Base title="Devenir beta-testeur — Axiome" description="Inscrivez-vous pour tester les applications Axiome en avant-première.">
+  <section class="py-16">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="font-display text-4xl font-extrabold tracking-tight text-text sm:text-5xl">
+          Devenir beta-testeur
+        </h1>
+        <p class="mt-4 text-lg text-secondary">
+          Testez les applications en avant-première, remontez les bugs
+          et influencez les fonctionnalités à venir.
+        </p>
+      </div>
+
+      <!-- Ce qu'on attend -->
+      <div class="mt-12 rounded-xl bg-secondary/10 p-6">
+        <h2 class="font-display text-lg font-semibold text-text">Ce qu'on attend des testeurs</h2>
+        <ul class="mt-4 space-y-2 text-sm text-secondary">
+          <li class="flex gap-2">
+            <span class="text-success">✓</span>
+            Utiliser les apps dans un contexte réel (votre activité)
+          </li>
+          <li class="flex gap-2">
+            <span class="text-success">✓</span>
+            Remonter les bugs et suggestions via GitHub Issues
+          </li>
+          <li class="flex gap-2">
+            <span class="text-success">✓</span>
+            Donner votre avis sur l'ergonomie et les fonctionnalités
+          </li>
+          <li class="flex gap-2">
+            <span class="text-success">✓</span>
+            Tester les mises à jour quand elles sortent
+          </li>
+        </ul>
+      </div>
+
+      {success ? (
+        <div class="mt-12 rounded-xl border border-success/30 bg-success/10 p-8 text-center">
+          <h2 class="font-display text-xl font-semibold text-text">Merci pour votre inscription !</h2>
+          <p class="mt-2 text-secondary">
+            Nous vous contacterons dès qu'une version de test sera disponible.
+          </p>
+          <a href="/" class="mt-4 inline-block text-sm text-primary hover:underline">
+            Retour à l'accueil
+          </a>
+        </div>
+      ) : (
+        <form class="mt-12 space-y-6" method="POST">
+          {error && (
+            <div class="rounded-lg border border-error/30 bg-error/10 px-4 py-3 text-sm text-error">
+              {error}
+            </div>
+          )}
+
+          <div>
+            <label for="name" class="block text-sm font-medium text-text">Nom</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              class="mt-1 block w-full rounded-md border border-secondary/30 bg-background px-4 py-3 text-text placeholder-secondary/50 focus:border-primary focus:ring-1 focus:ring-primary"
+              placeholder="Votre nom"
+            />
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium text-text">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              class="mt-1 block w-full rounded-md border border-secondary/30 bg-background px-4 py-3 text-text placeholder-secondary/50 focus:border-primary focus:ring-1 focus:ring-primary"
+              placeholder="votre@email.com"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-text mb-3">Apps qui vous intéressent</label>
+            <div class="space-y-2">
+              {apps.map((app) => (
+                <label class="flex items-center gap-3 rounded-lg border border-secondary/20 p-3 hover:border-primary/30 transition-colors cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="apps"
+                    value={app.slug}
+                    class="h-4 w-4 rounded border-secondary/30 text-primary focus:ring-primary"
+                  />
+                  <div>
+                    <span class="text-sm font-medium text-text">{app.name}</span>
+                    <span class="ml-2 text-xs text-secondary">{app.tagline}</span>
+                  </div>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm font-medium text-text">Message (optionnel)</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="3"
+              class="mt-1 block w-full rounded-md border border-secondary/30 bg-background px-4 py-3 text-text placeholder-secondary/50 focus:border-primary focus:ring-1 focus:ring-primary"
+              placeholder="Votre activité, vos besoins..."
+            />
+          </div>
+
+          <Button type="submit" class="w-full">S'inscrire comme beta-testeur</Button>
+        </form>
+      )}
+    </div>
+  </section>
+</Base>

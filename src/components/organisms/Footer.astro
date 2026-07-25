@@ -1,0 +1,69 @@
+---
+import AppIcon from '@/components/atoms/AppIcon.astro'
+
+const sections = [
+  {
+    title: 'Axiome',
+    links: [
+      { href: '/apps', label: 'Applications' },
+      { href: '/beta', label: 'Beta-test' },
+    ],
+  },
+  {
+    title: 'Open Source',
+    links: [
+      { href: '/contribute', label: 'Contribuer' },
+      { href: '/docs', label: 'Documentation' },
+      { href: 'https://github.com/axiome-apps', label: 'GitHub' },
+    ],
+  },
+  {
+    title: 'Légal',
+    links: [
+      { href: '#', label: 'Mentions légales' },
+      { href: '#', label: 'Confidentialité' },
+      { href: '#', label: 'Licences' },
+    ],
+  },
+]
+
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-text">
+  <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+      {sections.map((section) => (
+        <div>
+          <h3 class="font-display text-sm font-semibold text-accent/70 tracking-wider uppercase">
+            {section.title}
+          </h3>
+          <ul class="mt-4 space-y-3">
+            {section.links.map((link) => (
+              <li>
+                <a href={link.href} class="text-sm text-accent/60 hover:text-accent transition-colors">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <div>
+        <h3 class="font-display text-sm font-semibold text-accent/70 tracking-wider uppercase">
+          Suivez-nous
+        </h3>
+        <div class="mt-4 flex gap-4">
+          <a href="https://github.com/axiome-apps" class="text-accent/60 hover:text-accent transition-colors" aria-label="GitHub">
+            <AppIcon name="github" class="h-5 w-5" />
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-12 border-t border-accent/20 pt-8">
+      <p class="text-sm text-accent/50 text-center">
+        &copy; {year} Axiome. Tous droits réservés.
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,33 @@
+---
+import Base from '@/layouts/Base.astro'
+import AppCard from '@/components/molecules/AppCard.astro'
+import { apps } from '@/data/apps'
+---
+
+<Base title="Applications — Axiome" description="Découvrez toutes les applications de la suite Axiome pour TPE et artisans.">
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="font-display text-4xl font-extrabold tracking-tight text-text sm:text-5xl">
+          Nos applications
+        </h1>
+        <p class="mt-4 max-w-2xl mx-auto text-lg text-secondary">
+          Chaque app est indépendante et open source.
+          Utilisez celles dont vous avez besoin.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {apps.map((app) => (
+          <AppCard app={app} />
+        ))}
+      </div>
+
+      <div class="mt-16 text-center">
+        <p class="text-secondary">
+          D'autres applications viendront compléter la suite Axiome.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
